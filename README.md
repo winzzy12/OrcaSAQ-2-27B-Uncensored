@@ -314,3 +314,34 @@ print("API Base URL:", TUNNEL_URL + "/v1")
 print("API Key:", API_KEY)
 print("Context:", CONTEXT_SIZE)
 ```
+Matikan proses lama
+```
+import subprocess
+import time
+
+subprocess.run(["pkill", "-9", "-f", "llama-server"], check=False)
+time.sleep(3)
+
+print("Proses llama-server dihentikan.")
+```
+Jalankan ulang model
+```
+server_process = subprocess.Popen(
+    SERVER_ARGS,
+    stdout=open("/content/llama-server.log", "w"),
+    stderr=subprocess.STDOUT
+)
+
+time.sleep(10)
+
+print("Server PID:", server_process.pid)
+print("Server running:", server_process.poll() is None)
+```
+Cek status model
+```
+import requests
+
+r = requests.get("http://127.0.0.1:8081/health", timeout=10)
+print("Status:", r.status_code)
+print(r.json())
+```
